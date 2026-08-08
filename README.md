@@ -22,3 +22,17 @@ The plugin ships with its own data files under `data/`.
 Users do not need external game-data folders. When game data changes, update the bundled data files and release the plugin update.
 
 For maintainers, `tools/generate_monster_affixes.py` regenerates `data/monster_affixes.json` from the local game-file database used during development.
+
+## Operation logic
+
+`Initialise` loads the bundled affix/effect JSON and builds exact lookup tables.
+`AreaChange` clears transient targets while preserving the required Abyss
+continuity. Throttled `Tick` scans hostile monster mods, ground/effect paths,
+Abyss pits, beacons, and Amanamu's Void state. Amanamu uses exact faction IDs,
+the verified immunity buff, and cloud-distance evidence; unknown evidence stays
+`Unknown` instead of being treated as safe or killable. `Render` draws warning
+circles/labels, guide lines, radar/minimap marks, and the pit counter.
+
+The plugin has no runtime network or game-data download path. See the
+[central PoE2 report](../../README.md) and the
+[audit](../../../docs/plugins/ThreatSense/AUDIT.md).
