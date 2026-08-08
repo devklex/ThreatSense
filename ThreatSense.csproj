@@ -29,6 +29,10 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Keep standalone regression projects out of the production plugin's default glob. -->
+    <Compile Remove="tests\**" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="data\**\*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="tools\**\*.py" CopyToOutputDirectory="Never" />
     <None Include="README.md" CopyToOutputDirectory="Never" />

@@ -73,6 +73,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
     private int _lastDebugEffectCount;
     private bool _abyssMapHistoryDirty;
     private bool _unknownEffectsDirty;
+    private bool _settingsHooksAttached;
 
     public override bool Initialise()
     {
@@ -83,12 +84,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         LoadUnknownEffectsDump();
         LoadAbyssMapHistory();
 
-        Settings.ResetToBundledDefaults.OnPressed += () =>
-        {
-            Settings.ReplaceWithBundledDefaults(_affixDefinitions, _effectDefinitions);
-            RebuildAffixLookup();
-            ResetAbyssPitTracking();
-        };
+        Settings.ResetToBundledDefaults.OnPressed += ResetToBundledDefaults;
+        _settingsHooksAttached = true;
 
         DebugWindow.LogMsg("[ThreatSense] " + affixMessage, 5);
         DebugWindow.LogMsg("[ThreatSense] " + effectMessage, 5);
@@ -160,7 +157,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
                 if (!target.AllowInvalidEntity && !target.Entity.IsValid)
                     continue;
 
-                if (GetTargetDistance(target) > GetTargetMaxDrawDistance(target))
+                var distance = GetTargetDistance(target);
+                if (!float.IsFinite(distance) || distance > GetTargetMaxDrawDistance(target))
                     continue;
 
                 DrawTarget(target);
@@ -238,14 +236,33 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
     public override void OnPluginDestroyForHotReload()
     {
+        DetachSettingsHooks();
         FlushPersistentData(false);
         base.OnPluginDestroyForHotReload();
     }
 
     public override void Dispose()
     {
+        DetachSettingsHooks();
         FlushPersistentData(false);
         base.Dispose();
+    }
+
+    private void ResetToBundledDefaults()
+    {
+        Settings.ReplaceWithBundledDefaults(_affixDefinitions, _effectDefinitions);
+        RebuildAffixLookup();
+        _effectMatchers.Clear();
+        ResetAbyssPitTracking();
+    }
+
+    private void DetachSettingsHooks()
+    {
+        if (!_settingsHooksAttached)
+            return;
+
+        Settings.ResetToBundledDefaults.OnPressed -= ResetToBundledDefaults;
+        _settingsHooksAttached = false;
     }
 
     private void ScanTargets()
@@ -928,7 +945,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
                 foreach (var mod in mods)
                 {
-                    if (!_enabledAffixIds.Contains(mod) || !_affixRulesById.TryGetValue(mod, out var rule))
+                    if (string.IsNullOrWhiteSpace(mod) ||
+                        !_enabledAffixIds.Contains(mod) || !_affixRulesById.TryGetValue(mod, out var rule))
                         continue;
 
                     _targets.Add(CreateMonsterTarget(monster, rule));
@@ -1004,6 +1022,9 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         try
         {
             var key = target.Entity.Address;
+            if (key == 0)
+                return;
+
             _amanamuTargetsSeenThisScan.Add(key);
             _trackedAmanamuTargets[key] = new TrackedAmanamuTarget(target with { AllowInvalidEntity = true }, Environment.TickCount64);
         }
@@ -1253,7 +1274,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
             baseRadius = Math.Max(render.Bounds.X, render.Bounds.Y);
 
         var scale = entity.GetComponent<Positioned>()?.Scale ?? 1f;
-        return Math.Max(20f, (baseRadius ?? 45f) * scale * sizeMultiplier * Settings.EffectCircleScale.Value);
+        var radius = (baseRadius ?? 45f) * scale * sizeMultiplier * Settings.EffectCircleScale.Value;
+        return float.IsFinite(radius) ? Math.Max(20f, radius) : 20f;
     }
 
     private bool ShouldHideOverlayUnderPanels()
@@ -1623,6 +1645,9 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
     private void DrawTarget(WarningTarget target)
     {
+        if (!IsFinite(target.Position) || !float.IsFinite(target.Radius) || target.Radius <= 0)
+            return;
+
         if (target.DrawAmanamuMapMarker)
         {
             DrawAmanamuRadarGuideLine(target);
@@ -1665,12 +1690,17 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
     {
         try
         {
-            return target.Entity.DistancePlayer;
+            var distance = target.Entity.DistancePlayer;
+            return float.IsFinite(distance) ? distance : float.MaxValue;
         }
         catch
         {
             var player = GameController?.Player;
-            return player == null ? float.MaxValue : Distance2D(player.Pos, target.Position);
+            if (player == null)
+                return float.MaxValue;
+
+            var distance = Distance2D(player.Pos, target.Position);
+            return float.IsFinite(distance) ? distance : float.MaxValue;
         }
     }
 
@@ -1795,7 +1825,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         var playerHeight = -playerRender.UnclampedHeight;
         var deltaZ = (playerHeight + terrainData.GetTerrainHeightAt(targetGrid)) * PoeMapExtension.WorldToGridConversion;
         mapPosition = mapCenter + DeltaInWorldToMinimapDelta(targetGrid - playerGrid, deltaZ, mapScale);
-        return !clipToSmallMap || smallMapRect.Contains(mapPosition);
+        return IsFinite(mapPosition) && IsFinite(mapCenter) &&
+               (!clipToSmallMap || smallMapRect.Contains(mapPosition));
     }
 
     private const float CameraAngle = 38.7f * MathF.PI / 180;
@@ -1907,6 +1938,11 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         return float.IsFinite(value.X) && float.IsFinite(value.Y);
     }
 
+    private static bool IsFinite(Vector3 value)
+    {
+        return float.IsFinite(value.X) && float.IsFinite(value.Y) && float.IsFinite(value.Z);
+    }
+
     private void RebuildAffixLookup()
     {
         _enabledAffixIds.Clear();
@@ -1994,21 +2030,26 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
     private AmanamuVoidState GetAmanamuVoidState(Entity monster, out AmanamuCloud? nearestCloud)
     {
-        if (Settings.AmanamuVoid.PreferImmuneBuffState.Value && HasBuff(monster, "abyss_lightless_well_immune"))
+        var hasImmuneBuff = HasBuff(monster, "abyss_lightless_well_immune");
+        if (Settings.AmanamuVoid.PreferImmuneBuffState.Value && hasImmuneBuff)
         {
             TryFindNearestAmanamuCloud(monster.Pos, out nearestCloud, out _);
-            return AmanamuVoidState.Inside;
+            return AmanamuStateRules.Resolve(true, true, 0, 0, 0);
         }
 
         if (!TryFindNearestAmanamuCloud(monster.Pos, out nearestCloud, out var distance))
-            return AmanamuVoidState.Unknown;
+            return AmanamuStateRules.Resolve(false, hasImmuneBuff, float.NaN, float.NaN, Settings.AmanamuVoid.CloudRadiusPadding.Value);
 
         var cloud = nearestCloud;
         if (cloud == null)
-            return AmanamuVoidState.Unknown;
+            return AmanamuStateRules.Resolve(false, hasImmuneBuff, float.NaN, float.NaN, Settings.AmanamuVoid.CloudRadiusPadding.Value);
 
-        var insideDistance = cloud.Radius + Settings.AmanamuVoid.CloudRadiusPadding.Value;
-        return distance <= insideDistance ? AmanamuVoidState.Inside : AmanamuVoidState.Outside;
+        return AmanamuStateRules.Resolve(
+            false,
+            hasImmuneBuff,
+            distance,
+            cloud.Radius,
+            Settings.AmanamuVoid.CloudRadiusPadding.Value);
     }
 
     private bool TryFindNearestAmanamuCloud(Vector3 position, out AmanamuCloud? nearestCloud, out float distance)
@@ -2019,7 +2060,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         foreach (var cloud in _amanamuClouds)
         {
             var currentDistance = Distance2D(position, cloud.Position);
-            if (currentDistance >= distance)
+            if (!float.IsFinite(currentDistance) || currentDistance >= distance)
                 continue;
 
             distance = currentDistance;
@@ -3194,13 +3235,6 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
     }
 
     private sealed record AbyssPitState(bool? ChestOpened, bool? MapVisible, bool? MapHidden, bool? IsTargetable, byte? TransitionFlag1, string MinimapIconName);
-
-    private enum AmanamuVoidState
-    {
-        Unknown,
-        Inside,
-        Outside
-    }
 
     private sealed record WarningTarget(
         Entity Entity,

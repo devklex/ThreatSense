@@ -50,6 +50,42 @@ public sealed class EffectRuleDefinition
     }
 }
 
+public enum AmanamuVoidState
+{
+    Unknown,
+    Inside,
+    Outside
+}
+
+public static class AmanamuStateRules
+{
+    public static AmanamuVoidState Resolve(
+        bool preferImmuneBuffState,
+        bool hasImmuneBuff,
+        float distanceToCloud,
+        float cloudRadius,
+        float cloudRadiusPadding)
+    {
+        if (preferImmuneBuffState && hasImmuneBuff)
+            return AmanamuVoidState.Inside;
+
+        if (!float.IsFinite(distanceToCloud) || distanceToCloud < 0 ||
+            !float.IsFinite(cloudRadius) || cloudRadius < 0 ||
+            !float.IsFinite(cloudRadiusPadding))
+        {
+            return AmanamuVoidState.Unknown;
+        }
+
+        var insideDistance = cloudRadius + cloudRadiusPadding;
+        if (!float.IsFinite(insideDistance))
+            return AmanamuVoidState.Unknown;
+
+        return distanceToCloud <= insideDistance
+            ? AmanamuVoidState.Inside
+            : AmanamuVoidState.Outside;
+    }
+}
+
 public static class ThreatSenseData
 {
     public static IReadOnlyList<MonsterAffixDefinition> LoadMonsterAffixes(string pluginDirectory, out string message)
