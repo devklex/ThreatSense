@@ -50,6 +50,24 @@ public sealed class EffectRuleDefinition
     }
 }
 
+public sealed class ThreatSenseDataManifest
+{
+    public int SchemaVersion { get; set; }
+    public string Game { get; set; } = string.Empty;
+    public string ValidatedAgainstPatch { get; set; } = string.Empty;
+    public string GeneratedAtUtc { get; set; } = string.Empty;
+    public string Source { get; set; } = string.Empty;
+    public List<string> SourceUrls { get; set; } = new List<string>();
+    public string Coverage { get; set; } = string.Empty;
+
+    public bool IsPoE2 => string.Equals(Game, "poe2", StringComparison.OrdinalIgnoreCase);
+
+    public string Summary
+        => string.IsNullOrWhiteSpace(ValidatedAgainstPatch)
+            ? $"{Game} data"
+            : $"{Game} {ValidatedAgainstPatch} data";
+}
+
 public enum AmanamuVoidState
 {
     Unknown,
@@ -88,6 +106,34 @@ public static class AmanamuStateRules
 
 public static class ThreatSenseData
 {
+    public static ThreatSenseDataManifest? LoadManifest(string pluginDirectory, out string message)
+    {
+        var path = Path.Combine(pluginDirectory, "data", "data_manifest.json");
+        try
+        {
+            var manifest = JsonConvert.DeserializeObject<ThreatSenseDataManifest>(File.ReadAllText(path));
+            if (manifest == null)
+            {
+                message = $"Failed to load data manifest from {path}: empty manifest.";
+                return null;
+            }
+
+            if (!manifest.IsPoE2)
+            {
+                message = $"Rejected data manifest from {path}: game '{manifest.Game}' is not poe2.";
+                return null;
+            }
+
+            message = $"Data manifest: {manifest.Summary}; generated {manifest.GeneratedAtUtc}; source {manifest.Source}";
+            return manifest;
+        }
+        catch (Exception ex)
+        {
+            message = $"Failed to load data manifest from {path}: {ex.Message}";
+            return null;
+        }
+    }
+
     public static IReadOnlyList<MonsterAffixDefinition> LoadMonsterAffixes(string pluginDirectory, out string message)
     {
         var path = Path.Combine(pluginDirectory, "data", "monster_affixes.json");

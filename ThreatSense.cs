@@ -77,6 +77,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
     public override bool Initialise()
     {
+        var manifest = ThreatSenseData.LoadManifest(DirectoryFullName, out var manifestMessage);
         _affixDefinitions = ThreatSenseData.LoadMonsterAffixes(DirectoryFullName, out var affixMessage);
         _effectDefinitions = ThreatSenseData.LoadEffectRules(DirectoryFullName, out var effectMessage);
         Settings.EnsureDefaults(_affixDefinitions, _effectDefinitions);
@@ -89,6 +90,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
         DebugWindow.LogMsg("[ThreatSense] " + affixMessage, 5);
         DebugWindow.LogMsg("[ThreatSense] " + effectMessage, 5);
+        DebugWindow.LogMsg("[ThreatSense] " + manifestMessage, manifest == null ? 3 : 5);
         return base.Initialise();
     }
 

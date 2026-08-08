@@ -17,9 +17,16 @@ ThreatSense is an ExileCore2 plugin for Path of Exile 2 that highlights dangerou
 
 ## Data
 
-The plugin ships with its own data files under `data/`.
+The plugin ships with its own data files under `data/`, plus
+`data/data_manifest.json`. The manifest records the PoE2 patch baseline and
+source references. It is logged at startup and a non-PoE2 manifest is rejected;
+missing or malformed provenance never turns unknown runtime paths into safe
+hazards.
 
-Users do not need external game-data folders. When game data changes, update the bundled data files and release the plugin update.
+Users do not need external game-data folders. When game data changes, update
+the bundled data files and manifest, then release the plugin update. The
+current reviewed baseline is PoE2 **0.5.4e**; runtime unknown-effect
+collection remains the source of truth for paths not exposed by the local dump.
 
 For maintainers, `tools/generate_monster_affixes.py` regenerates `data/monster_affixes.json` from the local game-file database used during development.
 

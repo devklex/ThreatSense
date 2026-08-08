@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "validatedAgainstPatch": "0.5.4e",
+  "generatedAtUtc": "2026-08-01",
+  "source": "local PoE2 game-data extraction with manually reviewed hazard paths",
+  "sourceUrls": [
+    "https://poe2db.tw/us/Azmeri_Spirit",
+    "https://poe2db.tw/ru/Amanamus_Void",
+    "https://ptr.poedb.tw/us/news"
+  ],
+  "coverage": "Monster affixes and hazard paths; unknown runtime paths remain fail-closed and are collected only when diagnostics are enabled."
+}

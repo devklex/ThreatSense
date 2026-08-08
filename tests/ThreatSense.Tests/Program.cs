@@ -7,6 +7,7 @@ using ThreatSense;
 var tests = new (string Name, Action Body)[]
 {
     ("monster affix data loads", MonsterAffixDataLoads),
+    ("PoE2 data manifest loads", Poe2DataManifestLoads),
     ("Amanamu mod variants are present", AmanamuVariantsArePresent),
     ("effect rule data loads", EffectRuleDataLoads),
     ("Abyss lightless rule retains canonical paths", AbyssLightlessRuleRetainsCanonicalPaths),
@@ -58,6 +59,14 @@ static void MonsterAffixDataLoads()
     var entries = ThreatSenseData.LoadMonsterAffixes(FindThreatSenseRoot(), out var message);
     AssertTrue(entries.Count > 2000, $"expected the full PoE2 affix dataset, got {entries.Count}");
     AssertContains(message, "Loaded", "load message");
+}
+
+static void Poe2DataManifestLoads()
+{
+    var manifest = ThreatSenseData.LoadManifest(FindThreatSenseRoot(), out var message);
+    AssertTrue(manifest != null && manifest.IsPoE2, "data manifest must identify poe2");
+    AssertContains(manifest!.ValidatedAgainstPatch, "0.5.4", "validated patch");
+    AssertContains(message, "Data manifest", "manifest message");
 }
 
 static void AmanamuVariantsArePresent()
