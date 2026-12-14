@@ -2,13 +2,14 @@
   "entries": [
     {
       "id": "volatile_plants",
-      "name": "Volatile Plants",
+      "name": "Volatile Plants / Brambles",
       "category": "Explosion",
       "pathContains": [
         "MonsterMods/VolatilePlants",
         "MonsterMods/Player/VolatilePlants",
         "VolatilePlantsVolatile",
         "TreeVolatile",
+        "VolatileBramblesVolatile",
         "volatile_explode",
         "flameblood_volatile_shield_explode",
         "CarnivorousPlantEater/volatile_root",

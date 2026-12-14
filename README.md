@@ -22,3 +22,8 @@ The plugin ships with its own data files under `data/`.
 Users do not need external game-data folders. When game data changes, update the bundled data files and release the plugin update.
 
 For maintainers, `tools/generate_monster_affixes.py` regenerates `data/monster_affixes.json` from the local game-file database used during development.
+
+## Compatibility
+
+- Builds on ExileCore2's .NET 10 builds (261201 and later, which use Hexa.NET.ImGui) and on the older .NET 8 builds (ImGui.NET). The project file picks the right one from the ExileCore2 folder, so there is nothing to set.
+- The monster affix list matches Path of Exile 2 1.0 (game data of 14 December 2026). Prismatic Beacons and Bramble Volatiles, new in 1.0, are on by default like the other beacon and volatile affixes.

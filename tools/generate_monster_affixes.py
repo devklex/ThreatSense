@@ -18,6 +18,7 @@ CURATED_DEFAULT_ENABLED_IDS = {
     "MonsterFlameBeacons1",
     "MonsterFrostBeacons1",
     "MonsterLightningBeacons1",
+    "MonsterPrismaticBeacons1",
     "MonsterManaSiphonAura1",
     "MonsterManaSiphonAura2",
     "MonsterFlaskRemovalAura1",
@@ -31,6 +32,8 @@ CURATED_DEFAULT_ENABLED_IDS = {
     "MonsterVolatilePlants2",
     "MonsterVolatileRocks1",
     "MonsterVolatileRocks2",
+    "MonsterBrambleVolatiles1",
+    "PlayerMonsterBrambleVolatiles1",
     "MonsterCorpseExploder1",
     "MonsterCausticCloudOnDeath",
     "MonsterGroundFireOnDeath1",
@@ -173,6 +176,7 @@ DEFAULT_ENABLED_FRAGMENTS = (
     "monstermodflamebeacon",
     "monstermodfrostbeacon",
     "monstermodlightningbeacon",
+    "monstermodprismaticbeacon",
     "monstermodmanasiphonaura",
     "monstermodremoveflaskchargeaura",
     "monstermodlightningmirage",
@@ -238,6 +242,7 @@ def clean_game_text(value: str) -> str:
     value = re.sub(r"<[^>]+>", "", value)
     value = value.replace("{", "").replace("}", "")
     value = re.sub(r"\[[^|\]]+\|([^\]]+)\]", r"\1", value)
+    value = re.sub(r"\[([^|\]]+)\]", r"\1", value)
     value = re.sub(r"\s+", " ", value)
     return value.strip()
 

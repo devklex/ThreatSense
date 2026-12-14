@@ -1,6 +1,6 @@
 {
   "source": "Data/repoe_data/mods.json",
-  "count": 2315,
+  "count": 2462,
   "entries": [
     {
       "id": "MonsterAbyssApparitionBeamcaster",
@@ -363,6 +363,42 @@
       "defaultEnabled": true
     },
     {
+      "id": "MonsterPrismaticBeacons1",
+      "name": "Monster Mod Prismatic Beacon",
+      "type": "MonsterModPrismaticBeacon",
+      "generationType": "prefix",
+      "category": "Area hazard",
+      "text": "",
+      "defaultEnabled": true
+    },
+    {
+      "id": "PlayerMonsterPrismaticBeacons1",
+      "name": "Monster Mod Prismatic Beacon",
+      "type": "MonsterModPrismaticBeacon",
+      "generationType": "prefix",
+      "category": "Area hazard",
+      "text": "",
+      "defaultEnabled": true
+    },
+    {
+      "id": "MonsterDarkWings1",
+      "name": "Monster Mod Shroud Walker",
+      "type": "MonsterModShroudWalker",
+      "generationType": "prefix",
+      "category": "Area hazard",
+      "text": "",
+      "defaultEnabled": true
+    },
+    {
+      "id": "PlayerMonsterDarkWings1",
+      "name": "Monster Mod Shroud Walker",
+      "type": "MonsterModShroudWalker",
+      "generationType": "prefix",
+      "category": "Area hazard",
+      "text": "",
+      "defaultEnabled": true
+    },
+    {
       "id": "MonsterLightningStorms1",
       "name": "Monster Mod Storm Herald",
       "type": "MonsterModStormHerald",
@@ -400,6 +436,15 @@
     },
     {
       "id": "MonsterMinionLightningBeacons1",
+      "name": "Nothing",
+      "type": "Nothing",
+      "generationType": "unique",
+      "category": "Area hazard",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterMinionPrismaticBeacons1",
       "name": "Nothing",
       "type": "Nothing",
       "generationType": "unique",
@@ -678,6 +723,26 @@
       "defaultEnabled": false
     },
     {
+      "id": "MonsterBombardier1",
+      "name": "Bombardier",
+      "type": "MonsterModFireMortar",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "METEOR"
+    },
+    {
+      "id": "PlayerMonsterBombardier1",
+      "name": "Bombardier",
+      "type": "MonsterModFireMortar",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "METEOR"
+    },
+    {
       "id": "ExpeditionMonsterModRuneBond",
       "name": "Bond Rune Monsters gain: Rare Monsters may transfer a Mod on death Remnant gains: Increased chance to spawn Rare Monsters Rare Monsters have more Monster Modifiers",
       "type": "ExpeditionMonsterModRuneBond",
@@ -718,6 +783,15 @@
       "name": "Corpse Cannot Be Destroyed",
       "type": "CorpseCannotBeDestroyed",
       "generationType": "unique",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCorruptionModReviveOnDeath",
+      "name": "Corrupted",
+      "type": "MonsterModSoulConduit",
+      "generationType": "corrupted",
       "category": "Death / explosion",
       "text": "",
       "defaultEnabled": false
@@ -840,6 +914,46 @@
       "defaultEnabled": false
     },
     {
+      "id": "MonsterAbyssLastGasp1",
+      "name": "Kurgal's Last Gasp",
+      "type": "MonsterModRevivesMinions",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "LAST GASP"
+    },
+    {
+      "id": "PlayerMonsterAbyssLastGasp1",
+      "name": "Kurgal's Last Gasp",
+      "type": "MonsterModRevivesMinions",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "LAST GASP"
+    },
+    {
+      "id": "MonsterAbyssMeteor",
+      "name": "Meteoric Demise",
+      "type": "MonsterModFireMortar",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "METEOR"
+    },
+    {
+      "id": "PlayerMonsterAbyssMeteor",
+      "name": "Meteoric Demise",
+      "type": "MonsterModFireMortar",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "METEOR"
+    },
+    {
       "id": "MirageOfBonesPerMinionDeath",
       "name": "Mirage Of Bones Per Minion Death",
       "type": "MirageOfBonesPerMinionDeath",
@@ -847,6 +961,42 @@
       "category": "Death / explosion",
       "text": "",
       "defaultEnabled": false
+    },
+    {
+      "id": "MonsterAvariceGrasp1",
+      "name": "Monster Bramble Volatiles",
+      "type": "MonsterBrambleVolatiles",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterBrambleVolatiles1",
+      "name": "Monster Bramble Volatiles",
+      "type": "MonsterBrambleVolatiles",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true
+    },
+    {
+      "id": "PlayerMonsterAvariceGrasp1",
+      "name": "Monster Bramble Volatiles",
+      "type": "MonsterBrambleVolatiles",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterBrambleVolatiles1",
+      "name": "Monster Bramble Volatiles",
+      "type": "MonsterBrambleVolatiles",
+      "generationType": "prefix",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": true
     },
     {
       "id": "DexMissionCausticCloudOnDeath",
@@ -1345,7 +1495,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneToxic",
-      "name": "Toxic Rune Monsters gain: Chance to Poison on Hit Chance for Toxic Volatiles on death All Damage from Hits can Poison",
+      "name": "Toxic Rune Monsters gain: Chance to Poison on Hit Chance for Toxic Volatiles on death All Damage from Hits Contributes to Poison Magnitude",
       "type": "ExpeditionMonsterModRuneToxic",
       "generationType": "unique",
       "category": "Death / explosion",
@@ -1354,7 +1504,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneToxicPower",
-      "name": "Toxic Rune Monsters gain: Chance to Poison on Hit Chance for Toxic Volatiles on death All Damage from Hits can Poison",
+      "name": "Toxic Rune Monsters gain: Chance to Poison on Hit Chance for Toxic Volatiles on death All Damage from Hits Contributes to Poison Magnitude",
       "type": "ExpeditionMonsterModRuneToxic",
       "generationType": "unique",
       "category": "Death / explosion",
@@ -1363,6 +1513,42 @@
     },
     {
       "id": "UltimatumVolatileOnDeath",
+      "name": "Ultimatum Daemon",
+      "type": "UltimatumDaemon",
+      "generationType": "unique",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumVolatileOnDeath2",
+      "name": "Ultimatum Daemon",
+      "type": "UltimatumDaemon",
+      "generationType": "unique",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumVolatileOnDeath3",
+      "name": "Ultimatum Daemon",
+      "type": "UltimatumDaemon",
+      "generationType": "unique",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumVolatileOnDeath4",
+      "name": "Ultimatum Daemon",
+      "type": "UltimatumDaemon",
+      "generationType": "unique",
+      "category": "Death / explosion",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumVolatileOnDeath5",
       "name": "Ultimatum Daemon",
       "type": "UltimatumDaemon",
       "generationType": "unique",
@@ -1893,6 +2079,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneCold",
+      "name": "Cold Rune Extra Cold Damage",
+      "type": "ExpeditionMonsterModRuneCold",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneCold",
       "name": "Cold Rune Monsters gain: Extra Cold Damage",
       "type": "ExpeditionMonsterModRuneCold",
@@ -1930,8 +2125,8 @@
     },
     {
       "id": "UltimatumMonsterBuffPhysicalDamageAddedAsChaosDamage1",
-      "name": "Damage Added As Chaos",
-      "type": "DamageAddedAsChaos",
+      "name": "Damage Gained As Chaos",
+      "type": "DamageGainedAsChaos",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -1939,8 +2134,35 @@
     },
     {
       "id": "UltimatumMonsterBuffPhysicalDamageAddedAsChaosDamage2",
-      "name": "Damage Added As Chaos",
-      "type": "DamageAddedAsChaos",
+      "name": "Damage Gained As Chaos",
+      "type": "DamageGainedAsChaos",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffPhysicalDamageAddedAsChaosDamage3",
+      "name": "Damage Gained As Chaos",
+      "type": "DamageGainedAsChaos",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffPhysicalDamageAddedAsChaosDamage4",
+      "name": "Damage Gained As Chaos",
+      "type": "DamageGainedAsChaos",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffPhysicalDamageAddedAsChaosDamage5",
+      "name": "Damage Gained As Chaos",
+      "type": "DamageGainedAsChaos",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -1950,6 +2172,15 @@
       "id": "DisplayMonsterSuppressingFire",
       "name": "Display Monster Suppressing Fire",
       "type": "DisplayMonsterSuppressingFire",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneElectrocuting",
+      "name": "Electrocuting Rune Extra Lightning Damage Lightning Damage Electrocutes",
+      "type": "ExpeditionMonsterModRuneElectrocuting",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -2217,6 +2448,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneFire",
+      "name": "Fire Rune Extra Fire Damage",
+      "type": "ExpeditionMonsterModRuneFire",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneFire",
       "name": "Fire Rune Monsters gain: Extra Fire Damage",
       "type": "ExpeditionMonsterModRuneFire",
@@ -2406,6 +2646,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneLightning",
+      "name": "Lightning Rune Extra Lightning Damage",
+      "type": "ExpeditionMonsterModRuneLightning",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneLightning",
       "name": "Lightning Rune Monsters gain: Extra Lightning Damage",
       "type": "ExpeditionMonsterModRuneLightning",
@@ -2460,9 +2709,27 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumDamageAsChaosQuant",
+      "name": "Map Simulacrum Damage As Chaos Quant",
+      "type": "MapSimulacrumDamageAsChaosQuant",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumDamageAsCold",
       "name": "Map Simulacrum Damage As Cold",
       "type": "MapSimulacrumDamageAsCold",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumDamageAsColdRarity",
+      "name": "Map Simulacrum Damage As Cold Rarity",
+      "type": "MapSimulacrumDamageAsColdRarity",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -2478,9 +2745,27 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumDamageAsFireRarity",
+      "name": "Map Simulacrum Damage As Fire Rarity",
+      "type": "MapSimulacrumDamageAsFireRarity",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumDamageAsLightning",
       "name": "Map Simulacrum Damage As Lightning",
       "type": "MapSimulacrumDamageAsLightning",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumDamageAsLightningRarity",
+      "name": "Map Simulacrum Damage As Lightning Rarity",
+      "type": "MapSimulacrumDamageAsLightningRarity",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -3207,6 +3492,42 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffAlwaysBleed2",
+      "name": "Monster Global Bleed On Hit Chance",
+      "type": "MonsterGlobalBleedOnHitChance",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysBleed3",
+      "name": "Monster Global Bleed On Hit Chance",
+      "type": "MonsterGlobalBleedOnHitChance",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysBleed4",
+      "name": "Monster Global Bleed On Hit Chance",
+      "type": "MonsterGlobalBleedOnHitChance",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysBleed5",
+      "name": "Monster Global Bleed On Hit Chance",
+      "type": "MonsterGlobalBleedOnHitChance",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MonsterImmuneToBleed",
       "name": "Monster Immune To Bleed",
       "type": "MonsterImmuneToBleed",
@@ -3385,26 +3706,6 @@
       "category": "Element / ailment",
       "text": "",
       "defaultEnabled": false
-    },
-    {
-      "id": "MonsterGlacialPrison1",
-      "name": "Glacial Prison",
-      "type": "MonsterModIcePrison",
-      "generationType": "unique",
-      "category": "Utility danger",
-      "text": "",
-      "label": "PRISON",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterGlacialPrison1",
-      "name": "Glacial Prison",
-      "type": "MonsterModIcePrison",
-      "generationType": "unique",
-      "category": "Utility danger",
-      "text": "",
-      "label": "PRISON",
-      "defaultEnabled": true
     },
     {
       "id": "BarrelofSpidersBossDaemon",
@@ -4037,6 +4338,42 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffAlwaysPoison2",
+      "name": "Poison On Hit",
+      "type": "PoisonOnHit",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysPoison3",
+      "name": "Poison On Hit",
+      "type": "PoisonOnHit",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysPoison4",
+      "name": "Poison On Hit",
+      "type": "PoisonOnHit",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffAlwaysPoison5",
+      "name": "Poison On Hit",
+      "type": "PoisonOnHit",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "PoisonOnMeleeHitProphecy",
       "name": "Poison On Melee Hit",
       "type": "PoisonOnMeleeHit",
@@ -4280,6 +4617,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "TamedMonsterDamageAsChaos",
+      "name": "Tamed Monster Damage As Chaos",
+      "type": "TamedMonsterDamageAsChaos",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "TamedMonsterDamageAsCold",
       "name": "Tamed Monster Damage As Cold",
       "type": "TamedMonsterDamageAsCold",
@@ -4330,7 +4676,7 @@
       "type": "TotemCastsBleedNovaText",
       "generationType": "unique",
       "category": "Element / ailment",
-      "text": "Causes Bleeding",
+      "text": "Inflicts Bleeding",
       "defaultEnabled": false
     },
     {
@@ -4346,6 +4692,15 @@
       "id": "TotemCastsIceNovaText",
       "name": "Totem Casts Ice Nova Text",
       "type": "TotemCastsIceNovaText",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneToxic",
+      "name": "Toxic Rune Chance to Poison on Hit All Damage from Hits Contributes to Poison Magnitude",
+      "type": "ExpeditionMonsterModRuneToxic",
       "generationType": "unique",
       "category": "Element / ailment",
       "text": "",
@@ -4487,6 +4842,15 @@
       "defaultEnabled": true
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneGasp",
+      "name": "Volcanic Rune Extra Fire Damage All Damage can Ignite",
+      "type": "ExpeditionMonsterModRuneGasp",
+      "generationType": "unique",
+      "category": "Element / ailment",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "TalismanT2Wicked",
       "name": "Wereclaw Talisman",
       "type": "MonsterColdDamageAndPhysicalDamageReduction",
@@ -4514,32 +4878,12 @@
       "defaultEnabled": false
     },
     {
-      "id": "MonsterAbyssMeteor",
-      "name": "Meteoric Demise",
-      "type": "MonsterModFireMortar",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "METEOR",
-      "defaultEnabled": true
-    },
-    {
       "id": "MonsterAbyssPustuleGround1",
       "name": "Abyssal",
       "type": "MonsterModShockedGroundTrail",
       "generationType": "prefix",
       "category": "Ground effect",
       "text": "",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterAbyssMeteor",
-      "name": "Meteoric Demise",
-      "type": "MonsterModFireMortar",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "METEOR",
       "defaultEnabled": true
     },
     {
@@ -4712,26 +5056,6 @@
       "category": "Ground effect",
       "text": "",
       "defaultEnabled": false
-    },
-    {
-      "id": "MonsterBombardier1",
-      "name": "Bombardier",
-      "type": "MonsterModFireMortar",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "METEOR",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterBombardier1",
-      "name": "Bombardier",
-      "type": "MonsterModFireMortar",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "METEOR",
-      "defaultEnabled": true
     },
     {
       "id": "BetrayalTargetDropsLeader",
@@ -5193,8 +5517,17 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneTempest",
+      "name": "Tempest Rune Cannot be Shocked or Chilled All Damage contributes to chance to Shock and Chill Magnitude",
+      "type": "ExpeditionMonsterModRuneTempest",
+      "generationType": "unique",
+      "category": "Ground effect",
+      "text": "Avoids Shocked Avoids Chilled",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneTempest",
-      "name": "Tempest Rune Monsters gain: Cannot be Shocked or Chilled All Damage can Shock and Chill",
+      "name": "Tempest Rune Monsters gain: Cannot be Shocked or Chilled All Damage contributes to chance to Shock and Chill Magnitude",
       "type": "ExpeditionMonsterModRuneTempest",
       "generationType": "unique",
       "category": "Ground effect",
@@ -5203,7 +5536,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneTempestPower",
-      "name": "Tempest Rune Monsters gain: Cannot be Shocked or Chilled All Damage can Shock and Chill",
+      "name": "Tempest Rune Monsters gain: Cannot be Shocked or Chilled All Damage contributes to chance to Shock and Chill Magnitude",
       "type": "ExpeditionMonsterModRuneTempest",
       "generationType": "unique",
       "category": "Ground effect",
@@ -5239,7 +5572,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneGasp",
-      "name": "Volcanic Rune Monsters gain: Extra Fire Damage All Damage can Ignite Burning Ground Trails",
+      "name": "Volcanic Rune Monsters gain: Extra Fire Damage All Damage can Ignite Ignited Ground Trails",
       "type": "ExpeditionMonsterModRuneGasp",
       "generationType": "unique",
       "category": "Ground effect",
@@ -5248,19 +5581,10 @@
     },
     {
       "id": "ExpeditionMonsterModRuneGaspPower",
-      "name": "Volcanic Rune Monsters gain: Extra Fire Damage All Damage can Ignite Burning Ground Trails",
+      "name": "Volcanic Rune Monsters gain: Extra Fire Damage All Damage can Ignite Ignited Ground Trails",
       "type": "ExpeditionMonsterModRuneGasp",
       "generationType": "unique",
       "category": "Ground effect",
-      "text": "",
-      "defaultEnabled": false
-    },
-    {
-      "id": "DisabledMod",
-      "name": "[DNT-UNUSED] [Disabled]",
-      "type": "LocalDisabledModDatabaseHash",
-      "generationType": "unique",
-      "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
     },
@@ -5374,7 +5698,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneAdaptive",
-      "name": "Adaptive Rune Monsters gain: [Adaptation]",
+      "name": "Adaptive Rune Monsters gain: Adaptation",
       "type": "ExpeditionMonsterModRuneAdaptive",
       "generationType": "unique",
       "category": "Monster mod",
@@ -5383,8 +5707,17 @@
     },
     {
       "id": "ExpeditionMonsterModRuneAdaptivePower",
-      "name": "Adaptive Rune Monsters gain: [Adaptation]",
+      "name": "Adaptive Rune Monsters gain: Adaptation",
       "type": "ExpeditionMonsterModRuneAdaptive",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneAdaptive",
+      "name": "Adaptive Rune Resist the Elements",
+      "type": "ExpeditionPlayerModRuneAdaptive",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -5517,6 +5850,42 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffResistances2",
+      "name": "All Resistances",
+      "type": "AllResistances",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffResistances3",
+      "name": "All Resistances",
+      "type": "AllResistances",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffResistances4",
+      "name": "All Resistances",
+      "type": "AllResistances",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffResistances5",
+      "name": "All Resistances",
+      "type": "AllResistances",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "RabbitAddUnique",
       "name": "Alpha of the Pack",
       "type": "RabbitAddUnique",
@@ -5557,6 +5926,15 @@
       "name": "Apparition",
       "type": "MonsterNemesisApparition",
       "generationType": "nemesis",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneArcane",
+      "name": "Arcane Rune Extra Energy Shield Trigger a Stunning nova when Energy Shield is depleted",
+      "type": "ExpeditionMonsterModRuneArcane",
+      "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -5634,9 +6012,27 @@
       "defaultEnabled": false
     },
     {
+      "id": "AzmeriDustBlood",
+      "name": "Azmeri Dust",
+      "type": "AzmeriDust",
+      "generationType": "azmeri_empowered_monster",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "AzmeriDustPrimalist",
-      "name": "Azmeri Dust Primalist",
-      "type": "AzmeriDustPrimalist",
+      "name": "Azmeri Dust",
+      "type": "AzmeriDust",
+      "generationType": "azmeri_empowered_monster",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "AzmeriDustSacred",
+      "name": "Azmeri Dust",
+      "type": "AzmeriDust",
       "generationType": "azmeri_empowered_monster",
       "category": "Monster mod",
       "text": "",
@@ -5644,8 +6040,8 @@
     },
     {
       "id": "AzmeriDustVoodooShaman",
-      "name": "Azmeri Dust Voodoo Shaman",
-      "type": "AzmeriDustVoodooShaman",
+      "name": "Azmeri Dust",
+      "type": "AzmeriDust",
       "generationType": "azmeri_empowered_monster",
       "category": "Monster mod",
       "text": "",
@@ -5653,18 +6049,9 @@
     },
     {
       "id": "AzmeriDustWarden",
-      "name": "Azmeri Dust Warden",
-      "type": "AzmeriDustWarden",
+      "name": "Azmeri Dust",
+      "type": "AzmeriDust",
       "generationType": "azmeri_empowered_monster",
-      "category": "Monster mod",
-      "text": "",
-      "defaultEnabled": false
-    },
-    {
-      "id": "BaseTrapDuration1",
-      "name": "Base Trap Duration",
-      "type": "BaseTrapDuration",
-      "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -5922,6 +6309,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneBloodletting",
+      "name": "Bloodletting Rune Life Leech Cannot have Life Leeched from",
+      "type": "ExpeditionMonsterModRuneBloodletting",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneBloodletting",
       "name": "Bloodletting Rune Monsters gain: Life Leech Cannot have Life Leeched from Inflicts Corrupted Blood on Hit",
       "type": "ExpeditionMonsterModRuneBloodletting",
@@ -5944,6 +6340,15 @@
       "name": "Boar-Touched",
       "type": "SpiritOfTheBoarTouched",
       "generationType": "torment",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneBond",
+      "name": "Bond Rune Steal Mods from Rare monsters",
+      "type": "PlayerExpeditionMonsterModRuneBond ",
+      "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -6123,6 +6528,15 @@
       "id": "CannotBeAugmented",
       "name": "Cannot Be Augmented",
       "type": "CannotBeAugmented",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCannotBeCulled",
+      "name": "Cannot Be Culled",
+      "type": "CannotBeCulled",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -6417,6 +6831,51 @@
       "defaultEnabled": false
     },
     {
+      "id": "MonsterCorruptionModAdditionalMonsterModifier",
+      "name": "Corrupted",
+      "type": "DummyStatDisplayNothing",
+      "generationType": "corrupted",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCorruptionModDuplicateMonster",
+      "name": "Corrupted",
+      "type": "DummyStatDisplayNothing",
+      "generationType": "corrupted",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCorruptionModGigantic",
+      "name": "Corrupted",
+      "type": "MonsterModGigantic",
+      "generationType": "corrupted",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCorruptionModHitsOnMonsterHaveCullingStrike",
+      "name": "Corrupted",
+      "type": "MonsterModHitsOnMonsterHaveCullingStrike",
+      "generationType": "corrupted",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterCorruptionModHitsOnMonsterHaveDecimatingStrike",
+      "name": "Corrupted",
+      "type": "MonsterModHitsOnMonsterHaveDecimatingStrike",
+      "generationType": "corrupted",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "RigwaldWolfFormCorruptedBloodAndMaim",
       "name": "Corrupted Blood And Maim On Hit",
       "type": "CorruptedBloodAndMaimOnHit",
@@ -6606,6 +7065,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneCyclonic",
+      "name": "Cyclonic Rune Armour Break on Hit Chance to inflict Exposure on Hit Chance to Wither on Hit",
+      "type": "PlayerExpeditionMonsterModRuneCyclonic",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneCyclonic",
       "name": "Cyclonic Rune Monsters gain: Chance to inflict Exposure on Hit Armour Break on Hit Wither on Hit",
       "type": "ExpeditionMonsterModRuneCyclonic",
@@ -6645,6 +7113,15 @@
       "id": "MonsterCriticals1",
       "name": "Deadly",
       "type": "MonsterCriticalStrikes",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionModRuneDeath",
+      "name": "Death Rune Become Death",
+      "type": "PlayerExpeditionModRuneDeath",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -6807,6 +7284,15 @@
       "id": "DisplayMonsterDevour",
       "name": "Display Monster Devour",
       "type": "DisplayMonsterDevour",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "DisabledMod",
+      "name": "DNT-UNUSED Disabled",
+      "type": "LocalDisabledModDatabaseHash",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -8069,7 +8555,7 @@
       "type": "MonsterHexproof",
       "generationType": "unique",
       "category": "Monster mod",
-      "text": "[Hexproof]",
+      "text": "Hexproof",
       "defaultEnabled": false
     },
     {
@@ -8398,6 +8884,15 @@
     },
     {
       "id": "IncreasedDamageVersusTikiTotems",
+      "name": "Increased Damage Versus Tiki Totems",
+      "type": "IncreasedDamageVersusTikiTotems",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "IncreasedDamageVersusTikiTotems100",
       "name": "Increased Damage Versus Tiki Totems",
       "type": "IncreasedDamageVersusTikiTotems",
       "generationType": "unique",
@@ -8802,6 +9297,42 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffEnergyShield2",
+      "name": "Life Added As Energy Shield",
+      "type": "LifeAddedAsEnergyShield",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffEnergyShield3",
+      "name": "Life Added As Energy Shield",
+      "type": "LifeAddedAsEnergyShield",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffEnergyShield4",
+      "name": "Life Added As Energy Shield",
+      "type": "LifeAddedAsEnergyShield",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffEnergyShield5",
+      "name": "Life Added As Energy Shield",
+      "type": "LifeAddedAsEnergyShield",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "PlagueBringerLifeLeechInherent",
       "name": "Life Leech Permyriad",
       "type": "LifeLeechPermyriad",
@@ -8841,6 +9372,15 @@
       "id": "ZanaLifeRegeneration",
       "name": "Life Regeneration Percent And Movement Speed",
       "type": "LifeRegenerationPercentAndMovementSpeed",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneLife",
+      "name": "Life Rune Increased Life Life Regeneration",
+      "type": "PlayerExpeditionMonsterModRuneLife",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -8982,9 +9522,36 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumCriticalStrikeChanceRarity",
+      "name": "Map Simulacrum Critical Strike Chance Rarity",
+      "type": "MapSimulacrumCriticalStrikeChanceRarity",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumDamageRarity",
+      "name": "Map Simulacrum Damage Rarity",
+      "type": "MapSimulacrumDamageRarity",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumDamage",
       "name": "Map Simulacrum Damage1",
       "type": "MapSimulacrumDamage1",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumDefenceExperience",
+      "name": "Map Simulacrum Defence Experience",
+      "type": "MapSimulacrumDefenceExperience",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -9018,9 +9585,45 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumLifeExperience",
+      "name": "Map Simulacrum Life Experience",
+      "type": "MapSimulacrumLifeExperience",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumLife",
       "name": "Map Simulacrum Life1",
       "type": "MapSimulacrumLife1",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumMonsterEffectiveness",
+      "name": "Map Simulacrum Monster Effectiveness",
+      "type": "MapSimulacrumMonsterEffectiveness",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumMonsterModifierChance",
+      "name": "Map Simulacrum Monster Modifier Chance",
+      "type": "MapSimulacrumMonsterModifierChance",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumMonsterRarity",
+      "name": "Map Simulacrum Monster Rarity",
+      "type": "MapSimulacrumMonsterRarity",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -9054,6 +9657,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumResistExperience",
+      "name": "Map Simulacrum Resist Experience",
+      "type": "MapSimulacrumResistExperience",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumSkillSpeed",
       "name": "Map Simulacrum Skill Speed",
       "type": "MapSimulacrumSkillSpeed",
@@ -9063,9 +9675,27 @@
       "defaultEnabled": false
     },
     {
+      "id": "MapSimulacrumSkillSpeedRarity",
+      "name": "Map Simulacrum Skill Speed Rarity",
+      "type": "MapSimulacrumSkillSpeedRarity",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MapSimulacrumStunAilmentThreshold",
       "name": "Map Simulacrum Stun Ailment Threshold",
       "type": "MapSimulacrumStunAilmentThreshold",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MapSimulacrumStunAilmentThresholdExperience",
+      "name": "Map Simulacrum Stun Ailment Threshold Experience",
+      "type": "MapSimulacrumStunAilmentThresholdExperience",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -9094,6 +9724,15 @@
       "name": "Mark of Cannibalism",
       "type": "MonsterBloodlinesMarkOfCannibalism",
       "generationType": "bloodlines",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritOfTheVampirePosessed",
+      "name": "Mark of the Sanguar",
+      "type": "SpiritOfTheVampirePosessed",
+      "generationType": "torment",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -9321,6 +9960,15 @@
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneMomentum",
+      "name": "Momentum Rune Increased Movement Speed Reduced Slow Potency on You",
+      "type": "ExpeditionMonsterModRuneMomentum",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "50% less Slowing Potency of Debuffs on me",
       "defaultEnabled": false
     },
     {
@@ -9559,6 +10207,15 @@
     },
     {
       "id": "MonsterUniqueMiller",
+      "name": "Monster Act Boss",
+      "type": "MonsterActBoss",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterUniqueMiniBoss",
       "name": "Monster Act Boss",
       "type": "MonsterActBoss",
       "generationType": "unique",
@@ -10881,6 +11538,42 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffCriticalChance2",
+      "name": "Monster Critical Strikes",
+      "type": "MonsterCriticalStrikes",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCriticalChance3",
+      "name": "Monster Critical Strikes",
+      "type": "MonsterCriticalStrikes",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCriticalChance4",
+      "name": "Monster Critical Strikes",
+      "type": "MonsterCriticalStrikes",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCriticalChance5",
+      "name": "Monster Critical Strikes",
+      "type": "MonsterCriticalStrikes",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MonsterDaemonBlastRain",
       "name": "Monster Daemon Blast Rain",
       "type": "MonsterDaemonBlastRain",
@@ -12020,7 +12713,7 @@
       "type": "MonsterHexproof",
       "generationType": "unique",
       "category": "Monster mod",
-      "text": "[Hexproof]",
+      "text": "Hexproof",
       "defaultEnabled": false
     },
     {
@@ -12029,7 +12722,7 @@
       "type": "MonsterHexproof",
       "generationType": "unique",
       "category": "Monster mod",
-      "text": "[Hexproof]",
+      "text": "Hexproof",
       "defaultEnabled": false
     },
     {
@@ -12117,15 +12810,6 @@
       "id": "MonsterImmuneToShock",
       "name": "Monster Immune To Status Ailments",
       "type": "MonsterImmuneToStatusAilments",
-      "generationType": "unique",
-      "category": "Monster mod",
-      "text": "",
-      "defaultEnabled": false
-    },
-    {
-      "id": "BetrayalUpgradeMonsterImpaleOnHit",
-      "name": "Monster Impale On Hit",
-      "type": "MonsterImpaleOnHit",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -12324,6 +13008,33 @@
       "id": "MonsterInflictsMaimText",
       "name": "Monster Inflicts Maim Text",
       "type": "MonsterInflictsMaimText",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterInherentStealthDetectionRangeMinus100",
+      "name": "Monster Inherent Stealth Detection Range",
+      "type": "MonsterInherentStealthDetectionRange",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterInherentStealthDetectionRangeMinus50",
+      "name": "Monster Inherent Stealth Detection Range",
+      "type": "MonsterInherentStealthDetectionRange",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterInherentStealthDetectionRangeMinus80",
+      "name": "Monster Inherent Stealth Detection Range",
+      "type": "MonsterInherentStealthDetectionRange",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -12906,27 +13617,63 @@
       "defaultEnabled": false
     },
     {
-      "id": "UltimatumMonsterBuffCannotBeSlowed",
-      "name": "Monster Mod Cannot Be Slowed",
-      "type": "MonsterModCannotBeSlowed",
-      "generationType": "unique",
-      "category": "Monster mod",
-      "text": "Cannot be Slowed",
-      "defaultEnabled": false
-    },
-    {
-      "id": "UltimatumMonsterBuffCannotBeStunned",
-      "name": "Monster Mod Cannot Be Stunned",
-      "type": "MonsterModCannotBeStunned",
+      "id": "MonsterSanctumGuardMirrorImage",
+      "name": "Monster Mod Mirror Image",
+      "type": "MonsterModMirrorImage",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
     },
     {
-      "id": "MonsterSanctumGuardMirrorImage",
-      "name": "Monster Mod Mirror Image",
-      "type": "MonsterModMirrorImage",
+      "id": "UltimatumMonsterBuffCannotBeSlowed",
+      "name": "Monster Mod Slow Resist",
+      "type": "MonsterModSlowResist",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "30% less Slowing Potency of Debuffs on me",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCannotBeSlowed2",
+      "name": "Monster Mod Slow Resist",
+      "type": "MonsterModSlowResist",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "50% less Slowing Potency of Debuffs on me",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCannotBeSlowed3",
+      "name": "Monster Mod Slow Resist",
+      "type": "MonsterModSlowResist",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "75% less Slowing Potency of Debuffs on me",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCannotBeStunned",
+      "name": "Monster Mod Stun Resilience",
+      "type": "MonsterModStunResilience",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCannotBeStunned2",
+      "name": "Monster Mod Stun Resilience",
+      "type": "MonsterModStunResilience",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffCannotBeStunned3",
+      "name": "Monster Mod Stun Resilience",
+      "type": "MonsterModStunResilience",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -13242,6 +13989,15 @@
       "id": "MonsterNoDropsOrExperience",
       "name": "Monster No Drops Or Experience",
       "type": "MonsterNoDropsOrExperience",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterNoPersistentShatterOrSlicing",
+      "name": "Monster No Shatter Or Slicing",
+      "type": "MonsterNoShatterOrSlicing",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -13627,6 +14383,42 @@
     },
     {
       "id": "UltimatumMonsterNoFlaskCharges",
+      "name": "Monster Slain Grant No Flask Charges",
+      "type": "MonsterSlainGrantNoFlaskCharges",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterNoFlaskCharges2",
+      "name": "Monster Slain Grant No Flask Charges",
+      "type": "MonsterSlainGrantNoFlaskCharges",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterNoFlaskCharges3",
+      "name": "Monster Slain Grant No Flask Charges",
+      "type": "MonsterSlainGrantNoFlaskCharges",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterNoFlaskCharges4",
+      "name": "Monster Slain Grant No Flask Charges",
+      "type": "MonsterSlainGrantNoFlaskCharges",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterNoFlaskCharges5",
       "name": "Monster Slain Grant No Flask Charges",
       "type": "MonsterSlainGrantNoFlaskCharges",
       "generationType": "unique",
@@ -14409,6 +15201,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "BetrayalUpgradeMonsterImpaleOnHit",
+      "name": "Nothing",
+      "type": "Nothing",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "BetrayalUpgradeMonsterSummonPetrifyStatue_",
       "name": "Nothing",
       "type": "Nothing",
@@ -14473,6 +15274,15 @@
     },
     {
       "id": "MonsterReviveSpecificMonsterDaemon",
+      "name": "Nothing",
+      "type": "Nothing",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterSpecialStomp",
       "name": "Nothing",
       "type": "Nothing",
       "generationType": "unique",
@@ -14590,7 +15400,7 @@
     },
     {
       "id": "ExpeditionMonsterModRuneOath",
-      "name": "Oath Rune Monsters gain: A Monster summons Allies",
+      "name": "Oath Rune Monsters gain: May spawn a Monster that summons Allies",
       "type": "ExpeditionMonsterModRuneOath",
       "generationType": "unique",
       "category": "Monster mod",
@@ -14688,18 +15498,27 @@
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModOpulent",
-      "name": "Opulent Rune Monsters gain: Increased Monster Rarity",
-      "type": "ExpeditionMonsterModOpulent",
+      "id": "PlayerExpeditionMonsterModRuneOpulent",
+      "name": "Opulent Rune Increased Rarity",
+      "type": "PlayerExpeditionMonsterModRuneOpulent",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModOpulentPower",
+      "id": "ExpeditionMonsterModRuneOpulent",
       "name": "Opulent Rune Monsters gain: Increased Monster Rarity",
-      "type": "ExpeditionMonsterModOpulent",
+      "type": "ExpeditionMonsterModRuneOpulent",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "ExpeditionMonsterModRuneOpulentPower",
+      "name": "Opulent Rune Monsters gain: Increased Monster Rarity",
+      "type": "ExpeditionMonsterModRuneOpulent",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -14931,6 +15750,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionModRunePower",
+      "name": "Power Rune Empowered",
+      "type": "PlayerExpeditionModRunePower",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRunePower",
       "name": "Power Rune Runes gain: Empowered",
       "type": "ExpeditionMonsterModRunePower",
@@ -14958,8 +15786,17 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRunePrismatic",
+      "name": "Prismatic Rune All Damage can Shock All Damage can Chill All Damage can Ignite Increased Elemental Resistances",
+      "type": "ExpeditionMonsterModRunePrismatic",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRunePrismatic",
-      "name": "Prismatic Rune All Damage can Shock All Damage can Chill All Damage can Ignite All Elemental Resistance",
+      "name": "Prismatic Rune Monsters gain: All Damage can Shock All Damage can Chill All Damage can Ignite Increased Elemental Resistances",
       "type": "ExpeditionMonsterModRunePrismatic",
       "generationType": "unique",
       "category": "Monster mod",
@@ -14968,7 +15805,7 @@
     },
     {
       "id": "ExpeditionMonsterModRunePrismaticPower",
-      "name": "Prismatic Rune All Damage can Shock All Damage can Chill All Damage can Ignite All Elemental Resistance Damage gained as a Random Element",
+      "name": "Prismatic Rune Monsters gain: All Damage can Shock All Damage can Chill All Damage can Ignite Increased Elemental Resistances",
       "type": "ExpeditionMonsterModRunePrismatic",
       "generationType": "unique",
       "category": "Monster mod",
@@ -15043,6 +15880,15 @@
       "name": "Prophecy Daemon",
       "type": "ProphecyDaemon",
       "generationType": "torment",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionModRuneProtective",
+      "name": "Protective Rune Greatly increased Ward Regeneration",
+      "type": "ExpeditionPlayerModProtective",
+      "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -15138,18 +15984,18 @@
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModRage",
+      "id": "ExpeditionMonsterModRuneRage",
       "name": "Rage Rune Monsters gain: Periodically Enrage",
-      "type": "ExpeditionMonsterModRage",
+      "type": "ExpeditionMonsterModRuneRage",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModRagePower",
+      "id": "ExpeditionMonsterModRuneRagePower",
       "name": "Rage Rune Monsters gain: Periodically Enrage",
-      "type": "ExpeditionMonsterModRage",
+      "type": "ExpeditionMonsterModRuneRage",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -15177,6 +16023,15 @@
       "id": "RareMonsterPack",
       "name": "Rare Monster Pack",
       "type": "RareMonsterPack",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "RareMonsterRepeatKillPenalty",
+      "name": "Rare Monster Repeat Kill Penalty",
+      "type": "RareMonsterRepeatKillPenalty",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -15303,6 +16158,15 @@
       "id": "RabbitHalfQuant",
       "name": "Runt of the Litter",
       "type": "RabbitHalfQuant",
+      "generationType": "torment",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritOfTheVampireTouched",
+      "name": "Sanguar's Touch",
+      "type": "SpiritOfTheFoxTouched",
       "generationType": "torment",
       "category": "Monster mod",
       "text": "",
@@ -15804,6 +16668,24 @@
       "defaultEnabled": false
     },
     {
+      "id": "AncestralRagingSpiritActionDistance",
+      "name": "Spell Maximum Action Distance",
+      "type": "SpellMaximumActionDistance",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "DemonMagusActionDistance",
+      "name": "Spell Maximum Action Distance",
+      "type": "SpellMaximumActionDistance",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MonsterSpellActionDistanceVariation10___",
       "name": "Spell Maximum Action Distance",
       "type": "SpellMaximumActionDistance",
@@ -15867,9 +16749,45 @@
       "defaultEnabled": false
     },
     {
+      "id": "SpiritCanTouchRares",
+      "name": "Spirit Can Touch Rares",
+      "type": "SpiritCanTouchRares",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritCanTouchTouchedMonsters",
+      "name": "Spirit Can Touch Touched Monsters",
+      "type": "SpiritCanTouchTouchedMonsters",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritCanTouchUniques",
+      "name": "Spirit Can Touch Uniques",
+      "type": "SpiritCanTouchUniques",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "SpiritCannotEffectAbyssals",
       "name": "Spirit Cannot Effect Abyssals",
       "type": "SpiritCannotEffectAbyssals",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritCannotPossess",
+      "name": "Spirit Cannot Possess",
+      "type": "SpiritCannotPossess",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -16131,6 +17049,15 @@
       "id": "SpiritTouchedStr",
       "name": "Spirit Touched Str",
       "type": "SpiritTouchedStr",
+      "generationType": "torment",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "SpiritTouchedVampire",
+      "name": "Spirit Touched Vampire",
+      "type": "SpiritTouchedVampire",
       "generationType": "torment",
       "category": "Monster mod",
       "text": "",
@@ -17892,6 +18819,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneStone",
+      "name": "Stone Rune Increased Defences Cannot be Light Stunned",
+      "type": "ExpeditionPlayerModRuneStone",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "ExpeditionMonsterModRuneStone",
       "name": "Stone Rune Monsters gain: Armoured Increased Stun Threshold Earthly Prison",
       "type": "ExpeditionMonsterModRuneStone",
@@ -18135,6 +19071,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "TamedMonsterMorePhysicalDamage",
+      "name": "Tamed Monster More Physical Damage",
+      "type": "TamedMonsterMorePhysicalDamage",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "TamedMonsterStunMagnitude",
       "name": "Tamed Monster Stun Magnitude",
       "type": "TamedMonsterStunMagnitude",
@@ -18274,6 +19219,15 @@
       "name": "Tiger Prey",
       "type": "BestiaryMod3",
       "generationType": "bestiary",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneTime",
+      "name": "Time Rune Increased Cooldown Recovery Rate",
+      "type": "PlayerExpeditionMonsterModRuneTime",
+      "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
@@ -18752,7 +19706,7 @@
       "type": "TotemCastsFlaskChargeNovaText",
       "generationType": "unique",
       "category": "Monster mod",
-      "text": "Removes [Flask] Charges",
+      "text": "Removes Flask Charges",
       "defaultEnabled": false
     },
     {
@@ -18909,6 +19863,24 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumAcceleratingMonsters2",
+      "name": "Ultimatum Accelerating Monsters",
+      "type": "UltimatumAcceleratingMonsters",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumAcceleratingMonsters3",
+      "name": "Ultimatum Accelerating Monsters",
+      "type": "UltimatumAcceleratingMonsters",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "UltimatumMonsterBuffEnragedBosses",
       "name": "Ultimatum Boss Enrage",
       "type": "UltimatumBossEnrage",
@@ -18918,9 +19890,81 @@
       "defaultEnabled": false
     },
     {
+      "id": "UltimatumMonsterBuffEnragedBosses2",
+      "name": "Ultimatum Boss Enrage",
+      "type": "UltimatumBossEnrage",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffEnragedBosses3",
+      "name": "Ultimatum Boss Enrage",
+      "type": "UltimatumBossEnrage",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffElementalDamage1",
+      "name": "Ultimatum Damage As Random Element",
+      "type": "UltimatumDamageAsRandomElement",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffElementalDamage2",
+      "name": "Ultimatum Damage As Random Element",
+      "type": "UltimatumDamageAsRandomElement",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffElementalDamage3",
+      "name": "Ultimatum Damage As Random Element",
+      "type": "UltimatumDamageAsRandomElement",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffElementalDamage4",
+      "name": "Ultimatum Damage As Random Element",
+      "type": "UltimatumDamageAsRandomElement",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterBuffElementalDamage5",
+      "name": "Ultimatum Damage As Random Element",
+      "type": "UltimatumDamageAsRandomElement",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "UltimatumMonsterBuffRareMonsterMods",
       "name": "Ultimatum Monster Extra Rare Modifiers",
       "type": "UltimatumMonsterExtraRareModifiers",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "UltimatumMonsterRarity",
+      "name": "Ultimatum Monster Rarity",
+      "type": "UltimatumMonsterRarity",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -19530,6 +20574,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionMonsterModRuneWard",
+      "name": "Ward Rune Protected by Runic Ward",
+      "type": "ExpeditionPlayerModRuneWard",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "TormentHauntedMonsterWarlord",
       "name": "Warlord's Grip",
       "type": "TormentHauntedMonsterWarlord",
@@ -19557,18 +20610,27 @@
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModWisdom",
-      "name": "Wisdom Rune Monsters gain: Increased Experience",
-      "type": "ExpeditionMonsterModWisdom",
+      "id": "PlayerExpeditionMonsterModRuneWisdom",
+      "name": "Wisdom Rune Increased Experience",
+      "type": "PlayerExpeditionMonsterModRuneWisdom",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
       "defaultEnabled": false
     },
     {
-      "id": "ExpeditionMonsterModWisdomPower",
+      "id": "ExpeditionMonsterModRuneWisdom",
       "name": "Wisdom Rune Monsters gain: Increased Experience",
-      "type": "ExpeditionMonsterModWisdom",
+      "type": "ExpeditionMonsterModRuneWisdom",
+      "generationType": "unique",
+      "category": "Monster mod",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "ExpeditionMonsterModRuneWisdomPower",
+      "name": "Wisdom Rune Monsters gain: Increased Experience",
+      "type": "ExpeditionMonsterModRuneWisdom",
       "generationType": "unique",
       "category": "Monster mod",
       "text": "",
@@ -19584,26 +20646,6 @@
       "defaultEnabled": false
     },
     {
-      "id": "MonsterAbyssImmuneAura1",
-      "name": "Invulnerability Aura",
-      "type": "MonsterProximalTangibility",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
-    },
-    {
-      "id": "MonsterAbyssLastGasp1",
-      "name": "Kurgal's Last Gasp",
-      "type": "MonsterModRevivesMinions",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "LAST GASP",
-      "defaultEnabled": true
-    },
-    {
       "id": "MonsterAbyssLeechAura",
       "name": "Abyssal",
       "type": "MonsterModHealingAura",
@@ -19611,46 +20653,6 @@
       "category": "Rare affix",
       "text": "",
       "defaultEnabled": false
-    },
-    {
-      "id": "MonsterAbyssPitSplitting",
-      "name": "Ulaman's Legion / Pit Splitting",
-      "type": "MonsterModSoulEater",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "SPLIT",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterAbyssImmuneAura1",
-      "name": "Invulnerability Aura",
-      "type": "MonsterProximalTangibility",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterAbyssLastGasp1",
-      "name": "Kurgal's Last Gasp",
-      "type": "MonsterModRevivesMinions",
-      "generationType": "prefix",
-      "category": "Death / explosion",
-      "text": "",
-      "label": "LAST GASP",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterAbyssPitSplitting",
-      "name": "Ulaman's Legion / Pit Splitting",
-      "type": "MonsterModSoulEater",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "SPLIT",
-      "defaultEnabled": true
     },
     {
       "id": "MonsterAbyssLightlessFaction1",
@@ -19671,14 +20673,40 @@
       "defaultEnabled": true
     },
     {
-      "id": "MonsterProximalTangibility1",
-      "name": "Proximal Tangibility",
-      "type": "MonsterProximalTangibility",
+      "id": "MonsterBlindingAura1",
+      "name": "Blind Aura",
+      "type": "BlindAura",
       "generationType": "prefix",
-      "category": "Utility danger",
+      "category": "Rare affix",
       "text": "",
-      "label": "PROXIMAL",
-      "defaultEnabled": true
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterBlindingAura1",
+      "name": "Blind Aura",
+      "type": "BlindAura",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterSpecialBloodbound",
+      "name": "Bloodbound",
+      "type": "MonsterSpecialBloodbound",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "ConquerorsElite1",
+      "name": "Elite",
+      "type": "MonsterDroppedItemRarityIncrease",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
     },
     {
       "id": "MonsterProximalTangibilityHidden1",
@@ -19688,16 +20716,6 @@
       "category": "Rare affix",
       "text": "",
       "defaultEnabled": false
-    },
-    {
-      "id": "PlayerMonsterProximalTangibility1",
-      "name": "Proximal Tangibility",
-      "type": "MonsterProximalTangibility",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "PROXIMAL",
-      "defaultEnabled": true
     },
     {
       "id": "MonsterSoulEater1",
@@ -19745,6 +20763,114 @@
       "defaultEnabled": false
     },
     {
+      "id": "MonsterBoneArmour1",
+      "name": "Monster Bone Armour",
+      "type": "MonsterBoneArmour",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterBoneArmour1",
+      "name": "Monster Bone Armour",
+      "type": "MonsterBoneArmour",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterDivineRelic1",
+      "name": "Monster Divine Relic",
+      "type": "MonsterDivineRelic",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterDivineRelic1",
+      "name": "Monster Divine Relic",
+      "type": "MonsterDivineRelic",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterGhostCannon1",
+      "name": "Monster Ghost Cannon",
+      "type": "MonsterGhostCannon",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterGhostCannon1",
+      "name": "Monster Ghost Cannon",
+      "type": "MonsterGhostCannon",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterInfestation1",
+      "name": "Monster Infestation",
+      "type": "MonsterInfestation",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterInfestation1",
+      "name": "Monster Infestation",
+      "type": "MonsterInfestation",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterIvoryLegionImmunityAura1",
+      "name": "Monster Ivory Legion Immunity Aura",
+      "type": "MonsterIvoryLegionImmunityAura",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterIvoryLegionImmunityAura1",
+      "name": "Monster Ivory Legion Immunity Aura",
+      "type": "MonsterIvoryLegionImmunityAura",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterJadeShards1",
+      "name": "Monster Jade Shards",
+      "type": "MonsterJadeShards",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterJadeShards1",
+      "name": "Monster Jade Shards",
+      "type": "MonsterJadeShards",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "MonsterMinionsTakeLifeInstead1",
       "name": "Monster Minions Take Life Instead",
       "type": "MonsterMinionsTakeLifeInstead",
@@ -19761,46 +20887,6 @@
       "category": "Rare affix",
       "text": "",
       "defaultEnabled": false
-    },
-    {
-      "id": "MonsterImmuneAura1",
-      "name": "Invulnerability Aura",
-      "type": "MonsterModBenevolentGuardian",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
-    },
-    {
-      "id": "MonsterImmuneAura2",
-      "name": "Invulnerability Aura",
-      "type": "MonsterModBenevolentGuardian",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterImmuneAura1",
-      "name": "Invulnerability Aura",
-      "type": "MonsterModBenevolentGuardian",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
-    },
-    {
-      "id": "PlayerMonsterImmuneAura2",
-      "name": "Invulnerability Aura",
-      "type": "MonsterModBenevolentGuardian",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "IMMUNE",
-      "defaultEnabled": true
     },
     {
       "id": "MonsterElementalWaller1",
@@ -19920,16 +21006,6 @@
       "defaultEnabled": false
     },
     {
-      "id": "MonsterPreventRecoveryAura1",
-      "name": "Prevent Recovery Aura",
-      "type": "MonsterModPreventRecoveryAura",
-      "generationType": "prefix",
-      "category": "Utility danger",
-      "text": "",
-      "label": "NO RECOVER",
-      "defaultEnabled": true
-    },
-    {
       "id": "MonsterFlaskRemovalAura1",
       "name": "Monster Mod Remove Flask Charge Aura",
       "type": "MonsterModRemoveFlaskChargeAura",
@@ -20029,34 +21105,76 @@
       "defaultEnabled": false
     },
     {
-      "id": "MonsterTemporalAura1",
-      "name": "Temporal Aura",
-      "type": "MonsterModTemporalAura",
+      "id": "MonsterSmokeClone1",
+      "name": "Monster Smoke Clone",
+      "type": "MonsterSmokeClone",
       "generationType": "prefix",
-      "category": "Utility danger",
+      "category": "Rare affix",
       "text": "",
-      "label": "TEMPORAL",
-      "defaultEnabled": true
+      "defaultEnabled": false
     },
     {
-      "id": "PlayerMonsterTemporalAura1",
-      "name": "Temporal Aura",
-      "type": "MonsterModTemporalAura",
+      "id": "PlayerMonsterSmokeClone1",
+      "name": "Monster Smoke Clone",
+      "type": "MonsterSmokeClone",
       "generationType": "prefix",
-      "category": "Utility danger",
+      "category": "Rare affix",
       "text": "",
-      "label": "TEMPORAL",
-      "defaultEnabled": true
+      "defaultEnabled": false
     },
     {
-      "id": "PlayerMonsterTemporalAuraMinion1",
-      "name": "Temporal Aura",
-      "type": "MonsterModTemporalAura",
+      "id": "MonsterSmokeSplit1",
+      "name": "Monster Smoke Split",
+      "type": "MonsterSmokeSplit",
       "generationType": "prefix",
-      "category": "Utility danger",
+      "category": "Rare affix",
       "text": "",
-      "label": "TEMPORAL",
-      "defaultEnabled": true
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterSmokeSplit1",
+      "name": "Monster Smoke Split",
+      "type": "MonsterSmokeSplit",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterSpawningWatchers1",
+      "name": "Monster Spawning Watchers",
+      "type": "MonsterSpawningWatchers",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterSpawningWatchers1",
+      "name": "Monster Spawning Watchers",
+      "type": "MonsterSpawningWatchers",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterTwilightOrderChains1",
+      "name": "Monster Twilight Order Chains",
+      "type": "MonsterTwilightOrderChains",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterTwilightOrderChains1",
+      "name": "Monster Twilight Order Chains",
+      "type": "MonsterTwilightOrderChains",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
     },
     {
       "id": "PlayerMonsterPreventRecoveryAura1",
@@ -20235,7 +21353,7 @@
       "type": "MonsterHexproof",
       "generationType": "suffix",
       "category": "Rare affix",
-      "text": "[Hexproof]",
+      "text": "Hexproof",
       "defaultEnabled": false
     },
     {
@@ -20244,7 +21362,7 @@
       "type": "MonsterHexproof",
       "generationType": "suffix",
       "category": "Rare affix",
-      "text": "[Hexproof]",
+      "text": "Hexproof",
       "defaultEnabled": false
     },
     {
@@ -20260,6 +21378,24 @@
       "id": "PlayerMonsterIgniteChanceIncrease1",
       "name": "of Ignition",
       "type": "MonsterModAlwaysIgnite",
+      "generationType": "suffix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterImpaleChance1",
+      "name": "of Impaling",
+      "type": "MonsterModAlwaysImpale",
+      "generationType": "suffix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerMonsterImpaleChance1",
+      "name": "of Impaling",
+      "type": "MonsterModAlwaysImpale",
       "generationType": "suffix",
       "category": "Rare affix",
       "text": "",
@@ -20464,6 +21600,15 @@
       "defaultEnabled": false
     },
     {
+      "id": "ConquerorsVeteran1",
+      "name": "Veteran",
+      "type": "MonsterDroppedItemRarityIncrease",
+      "generationType": "prefix",
+      "category": "Rare affix",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
       "id": "AdditionalCurseOnEnemies_",
       "name": "Additional Curse On Enemies",
       "type": "AdditionalCurseOnEnemies",
@@ -20626,6 +21771,26 @@
       "defaultEnabled": false
     },
     {
+      "id": "MonsterGlacialPrison1",
+      "name": "Glacial Prison",
+      "type": "MonsterModIcePrison",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "PRISON"
+    },
+    {
+      "id": "PlayerMonsterGlacialPrison1",
+      "name": "Glacial Prison",
+      "type": "MonsterModIcePrison",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "PRISON"
+    },
+    {
       "id": "MonsterImplicitNemesisCurseDaemon",
       "name": "Hexfont",
       "type": "MonsterNemesisCurseDaemon",
@@ -20651,6 +21816,66 @@
       "category": "Utility danger",
       "text": "",
       "defaultEnabled": false
+    },
+    {
+      "id": "MonsterAbyssImmuneAura1",
+      "name": "Invulnerability Aura",
+      "type": "MonsterProximalTangibility",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
+    },
+    {
+      "id": "MonsterImmuneAura1",
+      "name": "Invulnerability Aura",
+      "type": "MonsterModBenevolentGuardian",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
+    },
+    {
+      "id": "MonsterImmuneAura2",
+      "name": "Invulnerability Aura",
+      "type": "MonsterModBenevolentGuardian",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
+    },
+    {
+      "id": "PlayerMonsterAbyssImmuneAura1",
+      "name": "Invulnerability Aura",
+      "type": "MonsterProximalTangibility",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
+    },
+    {
+      "id": "PlayerMonsterImmuneAura1",
+      "name": "Invulnerability Aura",
+      "type": "MonsterModBenevolentGuardian",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
+    },
+    {
+      "id": "PlayerMonsterImmuneAura2",
+      "name": "Invulnerability Aura",
+      "type": "MonsterModBenevolentGuardian",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "IMMUNE"
     },
     {
       "id": "MapSimulacrumReducedCurseEffect",
@@ -20802,8 +22027,38 @@
       "type": "MonsterImmuneToCurses",
       "generationType": "unique",
       "category": "Utility danger",
-      "text": "[Curse] Immune",
+      "text": "Curse Immune",
       "defaultEnabled": false
+    },
+    {
+      "id": "MonsterPreventRecoveryAura1",
+      "name": "Prevent Recovery Aura",
+      "type": "MonsterModPreventRecoveryAura",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "NO RECOVER"
+    },
+    {
+      "id": "MonsterProximalTangibility1",
+      "name": "Proximal Tangibility",
+      "type": "MonsterProximalTangibility",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "PROXIMAL"
+    },
+    {
+      "id": "PlayerMonsterProximalTangibility1",
+      "name": "Proximal Tangibility",
+      "type": "MonsterProximalTangibility",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "PROXIMAL"
     },
     {
       "id": "AtziriReflectCurses",
@@ -20833,6 +22088,45 @@
       "defaultEnabled": false
     },
     {
+      "id": "PlayerExpeditionModRuneSoul",
+      "name": "Soul Rune Increased Mana Mana protects Life Damage on full Mana",
+      "type": "PlayerExpeditionModRuneSoul",
+      "generationType": "unique",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "MonsterTemporalAura1",
+      "name": "Temporal Aura",
+      "type": "MonsterModTemporalAura",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "TEMPORAL"
+    },
+    {
+      "id": "PlayerMonsterTemporalAura1",
+      "name": "Temporal Aura",
+      "type": "MonsterModTemporalAura",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "TEMPORAL"
+    },
+    {
+      "id": "PlayerMonsterTemporalAuraMinion1",
+      "name": "Temporal Aura",
+      "type": "MonsterModTemporalAura",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "TEMPORAL"
+    },
+    {
       "id": "DoedreAdditionalCurseOnEnemies2",
       "name": "Torment Haunted Monster Blasphemer",
       "type": "TormentHauntedMonsterBlasphemer",
@@ -20840,6 +22134,26 @@
       "category": "Utility danger",
       "text": "",
       "defaultEnabled": false
+    },
+    {
+      "id": "MonsterAbyssPitSplitting",
+      "name": "Ulaman's Legion / Pit Splitting",
+      "type": "MonsterModSoulEater",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "SPLIT"
+    },
+    {
+      "id": "PlayerMonsterAbyssPitSplitting",
+      "name": "Ulaman's Legion / Pit Splitting",
+      "type": "MonsterModSoulEater",
+      "generationType": "prefix",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": true,
+      "label": "SPLIT"
     },
     {
       "id": "ExpeditionMonsterModRuneVision",
@@ -20853,6 +22167,15 @@
     {
       "id": "ExpeditionMonsterModRuneVisionPower",
       "name": "Vision Rune Monsters gain: Reflect Curses Chance to Reflect Shock Chance to Reflect Chill",
+      "type": "ExpeditionMonsterModRuneVision",
+      "generationType": "unique",
+      "category": "Utility danger",
+      "text": "",
+      "defaultEnabled": false
+    },
+    {
+      "id": "PlayerExpeditionMonsterModRuneVision",
+      "name": "Vision Rune Reflect Curses Chance to Reflect Shock Chance to Reflect Chill",
       "type": "ExpeditionMonsterModRuneVision",
       "generationType": "unique",
       "category": "Utility danger",
