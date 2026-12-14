@@ -13,7 +13,6 @@ using ExileCore2.Shared.Enums;
 using ExileCore2.Shared.Helpers;
 using GameOffsets2;
 using GameOffsets2.Native;
-using ImGuiNET;
 using Newtonsoft.Json;
 using RectangleF = ExileCore2.Shared.RectangleF;
 
@@ -410,29 +409,24 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         }
     }
 
+    // A tile's Coordinate is its grid cell: the tile's column and row times this.
+    private const int TileToGridConversion = 23;
+
     private int CountAbyssPitTerrainFeatures()
     {
-        var data = GameController?.IngameState?.Data;
-        var memory = GameController?.Memory;
-        if (data == null || memory == null)
-            return 0;
-
-        var terrain = data.Terrain;
-        var tileData = memory.ReadStdVector<TileStructure>(terrain.TgtArray);
-        if (tileData == null || tileData.Length == 0)
+        // The tile list ExileCore2 offers. The raw tile structures can no longer be read by a plugin from the
+        // 261201 build on: they carry a reference-typed marker field there.
+        var tiles = GameController?.IngameState?.Data?.Tiles;
+        if (tiles == null || tiles.Count == 0)
             return 0;
 
         var matches = new List<(int X, int Y)>();
-        for (var tileNumber = 0; tileNumber < tileData.Length; tileNumber++)
+        foreach (var tile in tiles)
         {
-            var tgtTileStruct = memory.Read<TgtTileStruct>(tileData[tileNumber].TgtFilePtr);
-            var detail = memory.Read<TgtDetailStruct>(tgtTileStruct.TgtDetailPtr);
-            var detailName = detail.name.ToString(memory);
-            var tgtPath = tgtTileStruct.TgtPath.ToString(memory);
-            if (!IsAbyssPitPath(detailName) && !IsAbyssPitPath(tgtPath))
+            if (!IsAbyssPitPath(tile.Name ?? string.Empty) && !IsAbyssPitPath(tile.Path ?? string.Empty))
                 continue;
 
-            matches.Add((tileNumber % terrain.NumCols, tileNumber / terrain.NumCols));
+            matches.Add((tile.Coordinate.X / TileToGridConversion, tile.Coordinate.Y / TileToGridConversion));
         }
 
         return CountAdjacentTileClusters(matches);
