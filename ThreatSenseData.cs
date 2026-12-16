@@ -31,6 +31,13 @@ public sealed class EffectRuleDefinition
     public bool RequireGroundEffectComponent { get; set; }
     public bool MatchAnyEntityType { get; set; }
 
+    /// <summary>
+    /// Monsters that can make this rule's effects on either side (a player's spectre keeps the monster's path). An
+    /// effect whose path holds <see cref="FriendlyMakerDefinition.Effect"/> counts as friendly when the nearest such
+    /// maker in range is on the player's side and no hostile one is in range.
+    /// </summary>
+    public List<FriendlyMakerDefinition> FriendlyMakers { get; set; } = new List<FriendlyMakerDefinition>();
+
     [JsonIgnore]
     public Color ParsedColor => ParseColor(Color);
 
@@ -48,6 +55,15 @@ public sealed class EffectRuleDefinition
             return System.Drawing.Color.Yellow;
         }
     }
+}
+
+public sealed class FriendlyMakerDefinition
+{
+    /// <summary>Part of the effect's path (as the rule matches it).</summary>
+    public string Effect { get; set; } = string.Empty;
+
+    /// <summary>Part of the maker monster's path.</summary>
+    public string Maker { get; set; } = string.Empty;
 }
 
 public static class ThreatSenseData

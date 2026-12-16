@@ -14,6 +14,7 @@ ThreatSense is an ExileCore2 plugin for Path of Exile 2 that highlights dangerou
 - Supports optional labels, filled circles, scan interval, draw distance, circle thickness, and label scale.
 - Recommended high-danger monster affixes and ground/effect rules are enabled by default, and every rule can still be toggled individually.
 - Ground-effect rules can require a real `GroundEffect` component so common ground warnings use the game's exposed effect radius instead of a broad visual-path guess.
+- Keeps your own minions' hazards apart from enemy ones. A hazard counts as friendly only when it is positively yours: it is itself a non-hostile monster, or its rule names the monster that makes it (for example Vaal Guard spectres firing mortars) and the nearest such monster within range is one of yours with no hostile one of that kind in range. That second test is a guess from who is nearby, since a ground effect carries no side of its own; anything not clearly yours stays an enemy hazard. Friendly hazards are hidden by default. Under **Friendly hazards**, *Show friendly hazards* draws them in their own color with a label prefix (`ALLY MORTAR`), and an optional hotkey (keyboard or controller) flips that switch while you play.
 
 ## Data
 

@@ -70,6 +70,9 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
     private int _lastMonsterCount;
     private int _lastEffectCount;
     private int _lastDebugEffectCount;
+    private int _lastFriendlyEffectCount;
+    private readonly Dictionary<string, List<FriendlyMakerDefinition>> _friendlyMakersByRule = new Dictionary<string, List<FriendlyMakerDefinition>>(StringComparer.OrdinalIgnoreCase);
+    private List<(Entity Entity, string Path, bool Hostile)>? _makerCandidates;
     private bool _abyssMapHistoryDirty;
     private bool _unknownEffectsDirty;
 
@@ -79,6 +82,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         _effectDefinitions = ThreatSenseData.LoadEffectRules(DirectoryFullName, out var effectMessage);
         Settings.EnsureDefaults(_affixDefinitions, _effectDefinitions);
         RebuildAffixLookup();
+        RebuildFriendlyMakerLookup();
         LoadUnknownEffectsDump();
         LoadAbyssMapHistory();
 
@@ -114,6 +118,9 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
             _cachedAnyEntityPathTargets.Clear();
             return;
         }
+
+        if (Settings.FriendlyHazards.ToggleHotkey.PressedOnce())
+            Settings.FriendlyHazards.ShowFriendlyHazards.Value = !Settings.FriendlyHazards.ShowFriendlyHazards.Value;
 
         var now = Environment.TickCount64;
         if (now - _lastScanMs < Math.Max(33, Settings.ScanIntervalMs.Value))
@@ -174,7 +181,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
     public override void DrawSettings()
     {
         ImGui.TextDisabled($"ThreatSense {PluginVersion}");
-        ImGui.TextDisabled($"Visible warnings: {_targets.Count}, monsters: {_lastMonsterCount}, effects: {_lastEffectCount}, debug effects: {_lastDebugEffectCount}");
+        ImGui.TextDisabled($"Visible warnings: {_targets.Count}, monsters: {_lastMonsterCount}, effects: {_lastEffectCount}, friendly effects: {_lastFriendlyEffectCount}, debug effects: {_lastDebugEffectCount}");
         ImGui.TextDisabled($"Abyss pits: {GetAbyssPitClosedCount()}/{GetAbyssPitFoundCount()} closed");
 
         if (ImGui.Button("Reset bundled rules"))
@@ -185,6 +192,7 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         DrawAbyssPitCounterSettings();
         DrawAmanamuSettings();
         DrawRitualWispSettings();
+        DrawFriendlyHazardSettings();
         DrawMonsterAffixSettings();
         DrawEffectRuleSettings();
         DrawDebugSettings();
@@ -255,6 +263,8 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         _lastMonsterCount = 0;
         _lastEffectCount = 0;
         _lastDebugEffectCount = 0;
+        _lastFriendlyEffectCount = 0;
+        _makerCandidates = null;
 
         ScanAbyssPits();
 
@@ -1038,6 +1048,22 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
             if (rule.RequireGroundEffectComponent.Value && !entity.TryGetComponent<GroundEffect>(out _))
                 continue;
 
+            if (IsFriendlyEffect(entity, rule, path))
+            {
+                if (drawWarnings && rule.Enabled.Value && Settings.FriendlyHazards.ShowFriendlyHazards.Value && distance <= Settings.MaxDrawDistance.Value)
+                {
+                    var friendly = CreateEffectTarget(entity, rule, path);
+                    _targets.Add(friendly with
+                    {
+                        Color = Settings.FriendlyHazards.Color.Value,
+                        Label = Settings.FriendlyHazards.LabelPrefix.Value + friendly.Label
+                    });
+                    _lastFriendlyEffectCount++;
+                }
+
+                continue;
+            }
+
             var target = CreateEffectTarget(entity, rule, path);
             if (IsAmanamuEffectRule(rule))
                 _amanamuClouds.Add(new AmanamuCloud(target.Position, target.Radius));
@@ -1050,6 +1076,95 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
 
             if (Settings.Debug.LogMatchedEffects.Value && _loggedEffectMatches.Add(rule.Id + "|" + path))
                 DebugWindow.LogMsg($"[ThreatSense] Effect match: {rule.Name} -> {path}", 5);
+        }
+    }
+
+    /// <summary>
+    /// True only when an effect is positively the player's side: it is itself a monster that is not hostile, or its rule
+    /// names makers for this path and the nearest maker in range is not hostile while no hostile maker is in range
+    /// (a heuristic: effects carry no allegiance of their own). Anything else stays an enemy hazard.
+    /// </summary>
+    private bool IsFriendlyEffect(Entity entity, EffectPathRule rule, string path)
+    {
+        if (entity.Type == EntityType.Monster && !entity.IsHostile)
+            return true;
+
+        if (!_friendlyMakersByRule.TryGetValue(rule.Id, out var makers))
+            return false;
+
+        string? makerPart = null;
+        foreach (var maker in makers)
+        {
+            if (!string.IsNullOrEmpty(maker.Effect) && !string.IsNullOrEmpty(maker.Maker) &&
+                path.Contains(maker.Effect, StringComparison.OrdinalIgnoreCase))
+            {
+                makerPart = maker.Maker;
+                break;
+            }
+        }
+
+        if (makerPart == null)
+            return false;
+
+        var range = Settings.FriendlyHazards.MakerRange.Value;
+        var nearestFriendly = float.MaxValue;
+        foreach (var (maker, makerPath, hostile) in GetMakerCandidates())
+        {
+            if (!makerPath.Contains(makerPart, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            float distance;
+            try
+            {
+                if (!maker.IsValid || !maker.IsAlive)
+                    continue;
+                distance = entity.Distance(maker);
+            }
+            catch
+            {
+                continue;
+            }
+
+            if (distance > range)
+                continue;
+            if (hostile)
+                return false;
+            nearestFriendly = Math.Min(nearestFriendly, distance);
+        }
+
+        return nearestFriendly <= range;
+    }
+
+    private List<(Entity Entity, string Path, bool Hostile)> GetMakerCandidates()
+    {
+        if (_makerCandidates != null)
+            return _makerCandidates;
+
+        _makerCandidates = new List<(Entity, string, bool)>();
+        foreach (var monster in GetMonsterCandidates(includeCached: false))
+        {
+            try
+            {
+                if (monster == null || !monster.IsValid || string.IsNullOrEmpty(monster.Path))
+                    continue;
+                _makerCandidates.Add((monster, monster.Path, monster.IsHostile));
+            }
+            catch
+            {
+                // Entity handles can go invalid mid-scan.
+            }
+        }
+
+        return _makerCandidates;
+    }
+
+    private void RebuildFriendlyMakerLookup()
+    {
+        _friendlyMakersByRule.Clear();
+        foreach (var definition in _effectDefinitions)
+        {
+            if (definition.FriendlyMakers is { Count: > 0 } makers && !string.IsNullOrEmpty(definition.Id))
+                _friendlyMakersByRule[definition.Id] = makers;
         }
     }
 
@@ -2475,6 +2590,26 @@ public sealed class ThreatSense : BaseSettingsPlugin<ThreatSenseSettings>
         HelpMarker("Default is TRIBUTE because the marker is showing where to stand for the bonus Tribute buff. Short labels such as WISP also work well if you prefer naming the object directly.");
         DrawColorEditor("Wisp color", Settings.RitualWisp.Color, "Default is white for high contrast against Ritual and ground effects.");
         ImGui.TextDisabled("Matched path: Daemon/RitualWisp");
+    }
+
+    private void DrawFriendlyHazardSettings()
+    {
+        if (!ImGui.CollapsingHeader("Friendly hazards", ImGuiTreeNodeFlags.None))
+            return;
+
+        ImGui.TextDisabled("Hazards made by your own minions (for example spectres that fire mortars).");
+        HelpMarker("A ground effect carries no side of its own. It counts as friendly only when its rule names the monster that makes it, the nearest such monster within range is one of yours, and no hostile one of that kind is within range. This is a guess from who is nearby; anything not clearly yours stays an enemy hazard.");
+        DrawToggle("Show friendly hazards", Settings.FriendlyHazards.ShowFriendlyHazards, "Off by default: your minions' hazards are hidden. Turn on to see where your minions' attacks land, in their own color and label.");
+        ImGui.TextDisabled("Hotkey to show or hide them:");
+        ImGui.SameLine();
+        Settings.FriendlyHazards.ToggleHotkey.DrawPickerButton("Friendly hazards hotkey");
+        HelpMarker("Optional. Pressing it flips Show friendly hazards while you play.");
+        DrawIntSlider("Maker range", Settings.FriendlyHazards.MakerRange, "How far (grid units) from a hazard to look for the monster that made it. Larger finds spectres that fire from further away, but an enemy of the same kind in range makes the hazard count as an enemy's.");
+        DrawTextEditor("Label prefix", Settings.FriendlyHazards.LabelPrefix);
+        HelpMarker("Put in front of the rule's label, e.g. ALLY MORTAR.");
+        DrawColorEditor("Friendly hazard color", Settings.FriendlyHazards.Color, "Pick a color unlike your enemy hazard colors so they are never confused.");
+        var names = _effectDefinitions.Where(d => d.FriendlyMakers is { Count: > 0 }).SelectMany(d => d.FriendlyMakers.Select(m => m.Maker)).Distinct();
+        ImGui.TextDisabled("Known makers: " + string.Join(", ", names));
     }
 
     private void DrawMonsterAffixSettings()

@@ -70,6 +70,9 @@ public class ThreatSenseSettings : ISettings
     public RitualWispSettings RitualWisp { get; set; } = new RitualWispSettings();
 
     [Menu(null, CollapsedByDefault = true)]
+    public FriendlyHazardSettings FriendlyHazards { get; set; } = new FriendlyHazardSettings();
+
+    [Menu(null, CollapsedByDefault = true)]
     public AbyssPitCounterSettings AbyssPitCounter { get; set; } = new AbyssPitCounterSettings();
 
     [Menu(null, CollapsedByDefault = true)]
@@ -88,6 +91,8 @@ public class ThreatSenseSettings : ISettings
         AmanamuVoid.EnsureDefaults();
         RitualWisp ??= new RitualWispSettings();
         RitualWisp.EnsureDefaults();
+        FriendlyHazards ??= new FriendlyHazardSettings();
+        FriendlyHazards.EnsureDefaults();
         AbyssPitCounter ??= new AbyssPitCounterSettings();
         AbyssPitCounter.EnsureDefaults();
         Debug ??= new DebugSettings();
@@ -292,6 +297,25 @@ public class AmanamuSettings
         InsideVoidColor ??= new ColorNode(System.Drawing.Color.FromArgb(255, 255, 40, 40));
         OutsideVoidColor ??= new ColorNode(System.Drawing.Color.FromArgb(255, 40, 255, 90));
         UnknownVoidColor ??= new ColorNode(System.Drawing.Color.FromArgb(255, 180, 90, 255));
+    }
+}
+
+public class FriendlyHazardSettings
+{
+    public ToggleNode ShowFriendlyHazards { get; set; } = new ToggleNode(false);
+    public HotkeyNodeV2 ToggleHotkey { get; set; } = new HotkeyNodeV2(System.Windows.Forms.Keys.None) { AllowControllerKeys = true };
+    public RangeNode<int> MakerRange { get; set; } = new RangeNode<int>(80, 20, 250);
+    public TextNode LabelPrefix { get; set; } = new TextNode("ALLY ");
+    public ColorNode Color { get; set; } = new ColorNode(System.Drawing.Color.FromArgb(255, 60, 200, 255));
+
+    public void EnsureDefaults()
+    {
+        ShowFriendlyHazards ??= new ToggleNode(false);
+        ToggleHotkey ??= new HotkeyNodeV2(System.Windows.Forms.Keys.None);
+        ToggleHotkey.AllowControllerKeys = true;
+        MakerRange ??= new RangeNode<int>(80, 20, 250);
+        LabelPrefix ??= new TextNode("ALLY ");
+        Color ??= new ColorNode(System.Drawing.Color.FromArgb(255, 60, 200, 255));
     }
 }
 

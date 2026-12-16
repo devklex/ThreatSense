@@ -516,7 +516,13 @@
       "label": "MORTAR",
       "defaultEnabled": true,
       "color": "#FF8C00",
-      "sizeMultiplier": 1.0
+      "sizeMultiplier": 1.0,
+      "friendlyMakers": [
+        {
+          "effect": "VaalGuards/VaalGuard03/ao/mortar_explode",
+          "maker": "VaalGuardMortar"
+        }
+      ]
     },
     {
       "id": "slam_impact_markers",
